@@ -27,8 +27,11 @@ TOKEN :
 
 void mainNT() :
 {}
-{ expression() <EOL> }
+{ command() <EOL> }
 
+void command() :
+{}
+{ expression() ";"}
 
 void expression() :
 {}
