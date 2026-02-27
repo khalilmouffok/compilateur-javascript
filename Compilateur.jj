@@ -44,7 +44,6 @@ ExpressionA expression() :
   )*                    { return res; }
 }
 
-<<<<<<< HEAD
 ExpressionA term() :
 { ExpressionA res;
   ExpressionA e;
@@ -53,14 +52,6 @@ ExpressionA term() :
   ( "*" (e=factor())    { res = new Mult(res, e); }
   | "/" (e=factor())    { res = new Div(res, e); }
   )*                    { return res; }
-=======
-void term() :
-{}
-{ factor() (
-      "*" factor()
-    | "/" factor()
-    )*
->>>>>>> p1.1
 }
 
 ExpressionA factor() :
