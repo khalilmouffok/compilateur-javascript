@@ -12,4 +12,3 @@ make      # compile le projet
 make run  # lance le compilateur
 make clean  # supprime les fichiers compilés
 ```
-
