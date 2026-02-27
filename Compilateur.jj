@@ -1,0 +1,53 @@
+// Compilateur.jj
+PARSER_BEGIN(Compilateur)
+import java.io.InputStream;
+
+public class Compilateur {
+    public static void main(String args[]) {
+        try {
+            Compilateur parser = new Compilateur(System.in);
+            parser.mainNT();
+            System.out.println("This is an arithmetic expression");
+        } catch (TokenMgrError e) { //erreur de lexing
+            System.out.println("This is not an arithmetic expression");
+        } catch (ParseException e) { //erreur de parsing
+            System.out.println("This is not an arithmetic expression");
+        }
+    }
+}
+PARSER_END(Compilateur)
+
+SKIP :
+{ " " | "\t" }
+
+TOKEN :
+{   < NUMBER: ["1"-"9"] (["0"-"9"])* >
+  | < EOL: "\n" >
+}
+
+void mainNT() :
+{}
+{ expression() <EOL> }
+
+
+void expression() :
+{}
+{ term() (
+      "+" term()
+    | "-" term()
+    )*
+}
+
+void term() :
+{}
+{ factor() (
+      "*" factor()
+    )*
+}
+
+void factor() :
+{}
+{   "(" expression() ")"
+  | "-" factor()
+  | <NUMBER>
+}
