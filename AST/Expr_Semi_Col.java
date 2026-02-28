@@ -12,4 +12,7 @@ public class Expr_Semi_Col extends CommandA {
     return String.format("expr_semi_col(%1$s)", expr.toString());
   }
 
+  public String toAssembly() {
+    return expr.toAssembly();
+  }
 }
