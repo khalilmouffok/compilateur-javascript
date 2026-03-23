@@ -41,7 +41,10 @@ SKIP :
 { " " | "\t" }
 
 TOKEN :
-{   < NUMBER: (["0"-"9"])+ ("." (["0"-"9"])+)? | "." (["0"-"9"])+ >
+{   < FLOAT_SCI: (["0"-"9"])+ ("." (["0"-"9"])*)?  ["e","E"] (["+","-"])? (["0"-"9"])+
+              | "." (["0"-"9"])+ ["e","E"] (["+","-"])? (["0"-"9"])+ >
+  | < NAN: "NaN" >
+  | < NUMBER: (["0"-"9"])+ ("." (["0"-"9"])+)? | "." (["0"-"9"])+ >
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
@@ -104,5 +107,7 @@ ExpressionA factor() :
   | "!" (e=factor())        { return new Not(e); }
   | "-" (e=factor())        { return new Neg(e); }
   | t=<BOOLEAN>             { return new Bool(t.image.equals("True")); }
+  | t=<FLOAT_SCI>           { return new Num(Double.parseDouble(t.image)); }
+  | <NAN>                   { return new Num(Double.NaN); }
   | t=<NUMBER>              { return new Num(Double.parseDouble(t.image)); }
 }
