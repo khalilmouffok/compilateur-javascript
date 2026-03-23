@@ -23,6 +23,9 @@ SKIP :
 
 TOKEN :
 {   < NUMBER: (["0"-"9"])+ ("." (["0"-"9"])+)? | "." (["0"-"9"])+ >
+  | < BOOLEAN: "True" | "False" >
+  | < EQUALS: "==" >
+  | < LEQ: "<=" >
   | < EOL: "\n" >
 }
 
@@ -32,7 +35,26 @@ CommandA mainNT() :
 
 CommandA command() :
 { ExpressionA e; }
-{ (e=expression()) ";"  { return new Expr_Semi_Col(e); } }
+{ (e=equality()) ";"    { return new Expr_Semi_Col(e); } }
+
+ExpressionA equality() :
+{ ExpressionA res;
+  ExpressionA e;
+}
+{   e=comparison()              { res = e; }
+  ( <EQUALS> (e=comparison())   { res = new Equals(res, e); }
+  )*                            { return res; }
+}
+
+ExpressionA comparison() :
+{ ExpressionA res;
+  ExpressionA e;
+}
+{   e=expression()                  { res = e; }
+  ( ">"   (e=expression())          { res = new GreaterThan(res, e); }
+  | <LEQ> (e=expression())          { res = new LessEq(res, e); }
+  )*                                { return res; }
+}
 
 ExpressionA expression() :
 { ExpressionA res;
@@ -51,6 +73,7 @@ ExpressionA term() :
 {   e=factor()          { res = e; }
   ( "*" (e=factor())    { res = new Mult(res, e); }
   | "/" (e=factor())    { res = new Div(res, e); }
+  | "%" (e=factor())    { res = new Modulo(res, e); }
   )*                    { return res; }
 }
 
@@ -58,7 +81,9 @@ ExpressionA factor() :
 { ExpressionA e;
   Token t;
 }
-{   "(" (e=expression()) ")"  { return e; }
-  | "-" (e=factor())          { return new Neg(e); }
-  | t=<NUMBER>                { return new Num(Double.parseDouble(t.image)); }
+{   "(" (e=equality()) ")"  { return e; }
+  | "!" (e=factor())        { return new Not(e); }
+  | "-" (e=factor())        { return new Neg(e); }
+  | t=<BOOLEAN>             { return new Bool(t.image.equals("True")); }
+  | t=<NUMBER>              { return new Num(Double.parseDouble(t.image)); }
 }
