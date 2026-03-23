@@ -10,4 +10,8 @@ public class Not extends ExpressionA {
     public String toString() {
         return String.format("not(%1$s)", arg.toString());
     }
+
+    public String toAssembly() {
+        return arg.toAssembly() + "Not\n";
+    }
 }

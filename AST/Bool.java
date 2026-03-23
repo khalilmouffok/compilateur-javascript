@@ -10,4 +10,8 @@ public class Bool extends ExpressionA {
     public String toString() {
         return value ? "True" : "False";
     }
+
+    public String toAssembly() {
+        return "CsteBo " + (value ? "True" : "False") + "\n";
+    }
 }
