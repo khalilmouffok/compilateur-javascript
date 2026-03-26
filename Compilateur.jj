@@ -18,7 +18,7 @@ public class Compilateur {
 PARSER_END(Compilateur)
 
 SKIP :
-{ " " | "\t" }
+{ " " | "\t" | "\n" | "\r" }
 
 TOKEN :
 {   < FLOAT_SCI: (["0"-"9"])+ ("." (["0"-"9"])*)?  ["e","E"] (["+","-"])? (["0"-"9"])+
@@ -28,12 +28,15 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
-  | < EOL: "\n" >
 }
 
 void mainNT() :
 {}
-{ command() <EOL> }
+{ programme() <EOF> }
+
+void programme() :
+{}
+{ (command())* }
 
 void command() :
 {}
