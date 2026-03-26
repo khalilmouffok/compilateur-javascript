@@ -21,7 +21,9 @@ public class Compilateur {
 PARSER_END(Compilateur)
 
 SKIP :
-{ " " | "\t" | "\n" | "\r" }
+{ " " | "\t" | "\n" | "\r"
+  | < "//" (~["\n"])* >
+}
 
 TOKEN :
 {   < FLOAT_SCI: (["0"-"9"])+ ("." (["0"-"9"])*)?  ["e","E"] (["+","-"])? (["0"-"9"])+
