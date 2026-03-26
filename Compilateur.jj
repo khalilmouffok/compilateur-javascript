@@ -4,6 +4,8 @@ import java.io.InputStream;
 import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.io.PrintWriter;
+import java.util.List;
+import java.util.ArrayList;
 import AST.*;
 
 public class Compilateur {
@@ -38,7 +40,7 @@ public class Compilateur {
 PARSER_END(Compilateur)
 
 SKIP :
-{ " " | "\t" }
+{ " " | "\t" | "\n" | "\r" }
 
 TOKEN :
 {   < FLOAT_SCI: (["0"-"9"])+ ("." (["0"-"9"])*)?  ["e","E"] (["+","-"])? (["0"-"9"])+
@@ -48,12 +50,17 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
-  | < EOL: "\n" >
 }
 
 CommandA mainNT() :
-{ CommandA c; }
-{ (c=command()) <EOL>   { return c; } }
+{ CommandA p; }
+{ p=programme() <EOF>   { return p; } }
+
+CommandA programme() :
+{ List<CommandA> cmds = new ArrayList<>();
+  CommandA c;
+}
+{ (c=command() { cmds.add(c); })*  { return new Programme(cmds); } }
 
 CommandA command() :
 { ExpressionA e; }
