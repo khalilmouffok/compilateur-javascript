@@ -33,6 +33,7 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
+  | < IDENT: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >
 }
 
 CommandA mainNT() :
@@ -46,8 +47,13 @@ CommandA programme() :
 { (c=command() { cmds.add(c); })*  { return new Programme(cmds); } }
 
 CommandA command() :
-{ ExpressionA e; }
-{ (e=equality()) ";"    { return new Expr_Semi_Col(e); } }
+{ ExpressionA e;
+  Token t;
+}
+{   LOOKAHEAD(<IDENT> "=")
+    t=<IDENT> "=" (e=equality()) ";"  { return new SetVar(t.image, e); }
+  | (e=equality()) ";"                { return new Expr_Semi_Col(e); }
+}
 
 ExpressionA equality() :
 { ExpressionA res;
@@ -100,4 +106,5 @@ ExpressionA factor() :
   | t=<FLOAT_SCI>           { return new Num(Double.parseDouble(t.image)); }
   | <NAN>                   { return new Num(Double.NaN); }
   | t=<NUMBER>              { return new Num(Double.parseDouble(t.image)); }
+  | t=<IDENT>               { return new GetVar(t.image); }
 }
