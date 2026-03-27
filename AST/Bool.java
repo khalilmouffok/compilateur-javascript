@@ -14,4 +14,7 @@ public class Bool extends ExpressionA {
     public String toAssembly() {
         return "CsteBo " + (value ? "True" : "False") + "\n";
     }
+
+    public boolean isConstant() { return true; }
+    public boolean evalBool() { return value; }
 }

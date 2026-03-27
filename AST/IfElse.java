@@ -16,4 +16,19 @@ public class IfElse extends CommandA {
              + thenBranch.toString() + " else "
              + elseBranch.toString();
     }
+
+    private static int counter = 0;
+
+    public String toAssembly() {
+        int id = counter++;
+        String lElse = "L_else_" + id;
+        String lEnd  = "L_end_"  + id;
+        return condition.toAssembly()
+             + "ConJmp " + lElse + "\n"
+             + thenBranch.toAssembly()
+             + "Jump " + lEnd + "\n"
+             + lElse + ":\n"
+             + elseBranch.toAssembly()
+             + lEnd + ":\n";
+    }
 }
