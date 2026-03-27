@@ -30,6 +30,7 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
+  | < IDENT: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >
 }
 
 void mainNT() :
@@ -42,7 +43,10 @@ void programme() :
 
 void command() :
 {}
-{ equality() ";" }
+{   LOOKAHEAD(<IDENT> "=")
+    <IDENT> "=" equality() ";"
+  | equality() ";"
+}
 
 void equality() :
 {}
@@ -85,4 +89,5 @@ void factor() :
   | <FLOAT_SCI>
   | <NAN>
   | <NUMBER>
+  | <IDENT>
 }
