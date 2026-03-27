@@ -33,7 +33,9 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
-  | < IDENT: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >
+  | < IF: "if" >
+  | < ELSE: "else" >
+  | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
 
@@ -49,11 +51,14 @@ CommandA programme() :
 
 CommandA command() :
 { ExpressionA e;
+  CommandA c1;
+  CommandA c2;
   Token t;
 }
 {   LOOKAHEAD(<IDENT> "=")
-    t=<IDENT> "=" (e=conjunction()) ";"  { return new SetVar(t.image, e); }
-  | (e=conjunction()) ";"                { return new Expr_Semi_Col(e); }
+    t=<IDENT> "=" (e=conjunction()) ";"                        { return new SetVar(t.image, e); }
+  | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command()  { return new IfElse(e, c1, c2); }
+  | (e=conjunction()) ";"                                      { return new Expr_Semi_Col(e); }
 }
 
 ExpressionA conjunction() :
@@ -109,12 +114,12 @@ ExpressionA factor() :
 { ExpressionA e;
   Token t;
 }
-{   "(" (e=equality()) ")"  { return e; }
-  | "!" (e=factor())        { return new Not(e); }
-  | "-" (e=factor())        { return new Neg(e); }
-  | t=<BOOLEAN>             { return new Bool(t.image.equals("True")); }
-  | t=<FLOAT_SCI>           { return new Num(Double.parseDouble(t.image)); }
-  | <NAN>                   { return new Num(Double.NaN); }
-  | t=<NUMBER>              { return new Num(Double.parseDouble(t.image)); }
-  | t=<IDENT>               { return new GetVar(t.image); }
+{   "(" (e=conjunction()) ")"  { return e; }
+  | "!" (e=factor())           { return new Not(e); }
+  | "-" (e=factor())           { return new Neg(e); }
+  | t=<BOOLEAN>                { return new Bool(t.image.equals("True")); }
+  | t=<FLOAT_SCI>              { return new Num(Double.parseDouble(t.image)); }
+  | <NAN>                      { return new Num(Double.NaN); }
+  | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
+  | t=<IDENT>                  { return new GetVar(t.image); }
 }
