@@ -13,6 +13,10 @@ public class Neg extends ExpressionA {
   }
 
   public String toAssembly() {
+    if (isConstant()) return "CsteNb " + evalNum() + "\n";
     return arg.toAssembly() + "NegaNb\n";
   }
+
+  public boolean isConstant() { return arg.isConstant(); }
+  public double evalNum() { return -arg.evalNum(); }
 }

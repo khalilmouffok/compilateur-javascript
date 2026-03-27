@@ -16,7 +16,16 @@ abstract class ExpressionA_Binaire extends ExpressionA {
     return String.format("%1$s(%2$s,%3$s)", symbole(), gauche.toString(), droite.toString());
   }
 
+  public boolean isConstant() {
+    return gauche.isConstant() && droite.isConstant();
+  }
+
+  protected String foldedAssembly() {
+    return "CsteNb " + evalNum() + "\n";
+  }
+
   public String toAssembly() {
+    if (isConstant()) return foldedAssembly();
     return gauche.toAssembly() + droite.toAssembly() + instruction() + "\n";
   }
 }

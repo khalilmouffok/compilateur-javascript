@@ -6,5 +6,5 @@ public Mult(ExpressionA gauche,ExpressionA droite) {super(gauche, droite);}
 
 public String symbole() { return "fois"; }
 public String instruction() { return "MultNb"; }
-
+public double evalNum() { return gauche.evalNum() * droite.evalNum(); }
 }

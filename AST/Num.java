@@ -14,4 +14,7 @@ public class Num extends ExpressionA {
   public String toAssembly() {
     return "CsteNb " + num + "\n";
   }
+
+  public boolean isConstant() { return true; }
+  public double evalNum() { return num; }
 }
