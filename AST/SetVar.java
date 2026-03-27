@@ -12,4 +12,8 @@ public class SetVar extends CommandA {
     public String toString() {
         return name + " = " + expr.toString();
     }
+
+    public String toAssembly() {
+        return expr.toAssembly() + "SetVar " + name + "\n";
+    }
 }
