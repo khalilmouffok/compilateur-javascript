@@ -30,7 +30,9 @@ TOKEN :
   | < BOOLEAN: "True" | "False" >
   | < EQUALS: "==" >
   | < LEQ: "<=" >
-  | < IDENT: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >
+  | < IF: "if" >
+  | < ELSE: "else" >
+  | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
 
@@ -46,6 +48,7 @@ void command() :
 {}
 {   LOOKAHEAD(<IDENT> "=")
     <IDENT> "=" conjunction() ";"
+  | <IF> "(" conjunction() ")" command() <ELSE> command()
   | conjunction() ";"
 }
 
@@ -87,7 +90,7 @@ void term() :
 
 void factor() :
 {}
-{   "(" equality() ")"
+{   "(" conjunction() ")"
   | "!" factor()
   | "-" factor()
   | <BOOLEAN>
