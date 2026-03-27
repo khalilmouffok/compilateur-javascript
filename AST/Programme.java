@@ -21,7 +21,6 @@ public class Programme extends CommandA {
         StringBuilder sb = new StringBuilder();
         for (CommandA c : commandes) {
             sb.append(c.toAssembly());
-            sb.append("Drop\n");
         }
         return sb.toString();
     }

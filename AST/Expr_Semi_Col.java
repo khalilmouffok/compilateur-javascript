@@ -13,6 +13,6 @@ public class Expr_Semi_Col extends CommandA {
   }
 
   public String toAssembly() {
-    return expr.toAssembly();
+    return expr.toAssembly() + "Drop\n";
   }
 }
