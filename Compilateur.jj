@@ -31,6 +31,7 @@ TOKEN :
   | < EQUALS: "==" >
   | < LEQ: "<=" >
   | < IDENT: ["a"-"z","A"-"Z","_"] (["a"-"z","A"-"Z","0"-"9","_"])* >
+  | < AND: "&&" >
 }
 
 void mainNT() :
@@ -44,9 +45,13 @@ void programme() :
 void command() :
 {}
 {   LOOKAHEAD(<IDENT> "=")
-    <IDENT> "=" equality() ";"
-  | equality() ";"
+    <IDENT> "=" conjunction() ";"
+  | conjunction() ";"
 }
+
+void conjunction() :
+{}
+{ equality() (<AND> equality())* }
 
 void equality() :
 {}
