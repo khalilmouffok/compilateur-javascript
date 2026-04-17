@@ -51,6 +51,8 @@ void command() :
     <IDENT> "=" conjunction() ";"
   | <IF> "(" conjunction() ")" command() <ELSE> command()
   | <WHILE> "(" conjunction() ")" command()
+  | "{" programme() "}"
+  | ";"
   | conjunction() ";"
 }
 
