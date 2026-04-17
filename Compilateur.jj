@@ -60,6 +60,8 @@ CommandA command() :
     t=<IDENT> "=" (e=conjunction()) ";"                              { return new SetVar(t.image, e); }
   | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command() { return new IfElse(e, c1, c2); }
   | <WHILE> "(" (e=conjunction()) ")" c1=command()                  { return new While(e, c1); }
+  | "{" (c1=programme()) "}"                                        { return c1; }
+  | ";"                                                             { return new Empty(); }
   | (e=conjunction()) ";"                                           { return new Expr_Semi_Col(e); }
 }
 
