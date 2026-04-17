@@ -32,6 +32,7 @@ TOKEN :
   | < LEQ: "<=" >
   | < IF: "if" >
   | < ELSE: "else" >
+  | < WHILE: "while" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -49,6 +50,7 @@ void command() :
 {   LOOKAHEAD(<IDENT> "=")
     <IDENT> "=" conjunction() ";"
   | <IF> "(" conjunction() ")" command() <ELSE> command()
+  | <WHILE> "(" conjunction() ")" command()
   | conjunction() ";"
 }
 
