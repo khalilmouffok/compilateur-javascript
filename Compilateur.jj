@@ -54,6 +54,7 @@ TOKEN :
   | < LEQ: "<=" >
   | < IF: "if" >
   | < ELSE: "else" >
+  | < WHILE: "while" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -75,9 +76,10 @@ CommandA command() :
   Token t;
 }
 {   LOOKAHEAD(<IDENT> "=")
-    t=<IDENT> "=" (e=conjunction()) ";"                        { return new SetVar(t.image, e); }
-  | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command()  { return new IfElse(e, c1, c2); }
-  | (e=conjunction()) ";"                                      { return new Expr_Semi_Col(e); }
+    t=<IDENT> "=" (e=conjunction()) ";"                              { return new SetVar(t.image, e); }
+  | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command() { return new IfElse(e, c1, c2); }
+  | <WHILE> "(" (e=conjunction()) ")" c1=command()                  { return new While(e, c1); }
+  | (e=conjunction()) ";"                                           { return new Expr_Semi_Col(e); }
 }
 
 ExpressionA conjunction() :
