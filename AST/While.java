@@ -8,6 +8,20 @@ public class While extends CommandA {
         this.body = body;
     }
 
+    private static int counter = 0;
+
+    public String toAssembly() {
+        int id = counter++;
+        String lWhile = "L_while_" + id;
+        String lEnd   = "L_end_"   + id;
+        return lWhile + ":\n"
+             + condition.toAssembly()
+             + "ConJmp " + lEnd + "\n"
+             + body.toAssembly()
+             + "Jump " + lWhile + "\n"
+             + lEnd + ":\n";
+    }
+
     public String toString() {
         return "while (" + condition + ") " + body;
     }
