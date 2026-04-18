@@ -11,6 +11,17 @@ public class FunCall extends ExpressionA {
         this.args = args;
     }
 
+    public String toAssembly() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("StCall\n");
+        for (ExpressionA arg : args) {
+            sb.append(arg.toAssembly());
+            sb.append("SetArg\n");
+        }
+        sb.append("Call ").append(name).append("\n");
+        return sb.toString();
+    }
+
     public String toString() {
         StringBuilder sb = new StringBuilder(name);
         sb.append("(");
