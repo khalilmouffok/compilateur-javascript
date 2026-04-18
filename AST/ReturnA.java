@@ -7,6 +7,10 @@ public class ReturnA extends CommandA {
         this.expr = expr;
     }
 
+    public String toAssembly() {
+        return expr.toAssembly() + "Return\n";
+    }
+
     public String toString() {
         return "return " + expr + ";";
     }
