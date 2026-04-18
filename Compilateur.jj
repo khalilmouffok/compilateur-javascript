@@ -101,5 +101,10 @@ void factor() :
   | <FLOAT_SCI>
   | <NAN>
   | <NUMBER>
+  | LOOKAHEAD(<IDENT> "(") <IDENT> "(" arguments() ")"
   | <IDENT>
 }
+
+void arguments() :
+{}
+{ [ conjunction() ( "," conjunction() )* ] }
