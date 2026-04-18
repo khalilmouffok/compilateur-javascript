@@ -33,6 +33,8 @@ TOKEN :
   | < IF: "if" >
   | < ELSE: "else" >
   | < WHILE: "while" >
+  | < FUNCTION: "function" >
+  | < RETURN: "return" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -51,10 +53,16 @@ void command() :
     <IDENT> "=" conjunction() ";"
   | <IF> "(" conjunction() ")" command() <ELSE> command()
   | <WHILE> "(" conjunction() ")" command()
+  | <FUNCTION> <IDENT> "(" decl_args() ")" "{" programme() "}"
+  | <RETURN> conjunction() ";"
   | "{" programme() "}"
   | ";"
   | conjunction() ";"
 }
+
+void decl_args() :
+{}
+{ [ <IDENT> ( "," <IDENT> )* ] }
 
 void conjunction() :
 {}
