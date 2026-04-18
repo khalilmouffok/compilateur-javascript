@@ -116,6 +116,7 @@ ExpressionA term() :
 
 ExpressionA factor() :
 { ExpressionA e;
+  List<ExpressionA> args;
   Token t;
 }
 {   "(" (e=conjunction()) ")"  { return e; }
@@ -125,5 +126,16 @@ ExpressionA factor() :
   | t=<FLOAT_SCI>              { return new Num(Double.parseDouble(t.image)); }
   | <NAN>                      { return new Num(Double.NaN); }
   | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
+  | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"   { return new FunCall(t.image, args); }
   | t=<IDENT>                  { return new GetVar(t.image); }
+}
+
+List<ExpressionA> arguments() :
+{ List<ExpressionA> args = new ArrayList<>();
+  ExpressionA e;
+}
+{ [ (e=conjunction())                   { args.add(e); }
+    ( "," (e=conjunction())             { args.add(e); } )*
+  ]
+  { return args; }
 }
