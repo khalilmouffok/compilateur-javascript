@@ -53,7 +53,7 @@ void command() :
     <IDENT> "=" conjunction() ";"
   | <IF> "(" conjunction() ")" command() <ELSE> command()
   | <WHILE> "(" conjunction() ")" command()
-  | <FUNCTION> <IDENT> "(" decl_args() ")" "{" programme() "}"
+  | LOOKAHEAD(2) <FUNCTION> <IDENT> "(" decl_args() ")" "{" programme() "}"
   | <RETURN> conjunction() ";"
   | "{" programme() "}"
   | ";"
@@ -111,6 +111,7 @@ void factor() :
   | <NUMBER>
   | LOOKAHEAD(<IDENT> "(") <IDENT> "(" arguments() ")"
   | <IDENT>
+  | <FUNCTION> "(" decl_args() ")" "{" programme() "}"
 }
 
 void arguments() :
