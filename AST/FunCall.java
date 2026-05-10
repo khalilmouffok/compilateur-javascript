@@ -13,12 +13,13 @@ public class FunCall extends ExpressionA {
 
     public String toAssembly() {
         StringBuilder sb = new StringBuilder();
+        sb.append("GetVar ").append(name).append("\n");
         sb.append("StCall\n");
         for (ExpressionA arg : args) {
             sb.append(arg.toAssembly());
             sb.append("SetArg\n");
         }
-        sb.append("Call ").append(name).append("\n");
+        sb.append("Call\n");
         return sb.toString();
     }
 

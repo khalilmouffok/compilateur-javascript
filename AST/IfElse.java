@@ -21,8 +21,8 @@ public class IfElse extends CommandA {
 
     public String toAssembly() {
         int id = counter++;
-        String lElse = "L_else_" + id;
-        String lEnd  = "L_end_"  + id;
+        String lElse = "L_else_"  + id;
+        String lEnd  = "L_endif_" + id;
         return condition.toAssembly()
              + "ConJmp " + lElse + "\n"
              + thenBranch.toAssembly()
