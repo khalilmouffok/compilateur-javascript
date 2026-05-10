@@ -12,8 +12,8 @@ public class While extends CommandA {
 
     public String toAssembly() {
         int id = counter++;
-        String lWhile = "L_while_" + id;
-        String lEnd   = "L_end_"   + id;
+        String lWhile = "L_while_"    + id;
+        String lEnd   = "L_endwhile_" + id;
         return lWhile + ":\n"
              + condition.toAssembly()
              + "ConJmp " + lEnd + "\n"

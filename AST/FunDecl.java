@@ -20,13 +20,13 @@ public class FunDecl extends CommandA {
         String lFun = "L_fun_" + id;
         String lEnd = "L_endfun_" + id;
         StringBuilder sb = new StringBuilder();
-        sb.append("NewClot ").append(lFun).append("\n");
-        sb.append("SetVar ").append(name).append("\n");
-        sb.append("Jump ").append(lEnd).append("\n");
-        sb.append(lFun).append(":\n");
+        sb.append("NewClo ").append(lFun).append("\n");
         for (String p : params) {
             sb.append("DclArg ").append(p).append("\n");
         }
+        sb.append("SetVar ").append(name).append("\n");
+        sb.append("Jump ").append(lEnd).append("\n");
+        sb.append(lFun).append(":\n");
         sb.append(body.toAssembly());
         sb.append("CsteNb 0.0\n");
         sb.append("Return\n");

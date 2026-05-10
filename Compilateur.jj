@@ -19,7 +19,7 @@ public class Compilateur {
             }
             Compilateur parser = new Compilateur(input);
             CommandA ast = parser.mainNT();
-            String assembly = ast.toAssembly();
+            String assembly = ast.toAssembly() + "Halt\n";
             if (outputFile != null) {
                 PrintWriter pw = new PrintWriter(new FileWriter(outputFile));
                 pw.print(assembly);
