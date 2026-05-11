@@ -26,8 +26,8 @@ abstract class ExpressionA_Binaire extends ExpressionA {
 
   public String toAssembly() {
     if (isConstant()) return foldedAssembly();
-    return gauche.toAssembly() + castToNumIfBool()
-         + droite.toAssembly() + castToNumIfBool()
+    return gauche.toAssembly() + castToNum()
+         + droite.toAssembly() + castToNum()
          + instruction() + "\n";
   }
 }

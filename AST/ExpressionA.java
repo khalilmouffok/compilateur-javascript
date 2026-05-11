@@ -25,37 +25,47 @@ public abstract class ExpressionA extends AST {
 
     private static int castCounter = 0;
 
-    public static String castToBoolIfNumber() {
+    public static String castToBool() {
         int id = castCounter++;
-        String lCast = "L_cast_num2bool_" + id;
-        String lSkip = "L_skip_castb_" + id;
+        String lCastN = "L_cast_num2bool_" + id;
+        String lCastU = "L_cast_undef2bool_" + id;
+        String lSkip  = "L_skip_castb_" + id;
         return "TypeOf\n"
              + "Case\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lCast + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + lCast + ":\n"
+             + "Jump " + lSkip  + "\n"   // 0 bool
+             + "Jump " + lCastN + "\n"   // 1 num
+             + "Jump " + lSkip  + "\n"   // 2 string
+             + "Jump " + lCastU + "\n"   // 3 undef
+             + "Jump " + lSkip  + "\n"   // 4 cloture
+             + "Jump " + lSkip  + "\n"   // 5 obj
+             + lCastN + ":\n"
              + "NbToBe\n"
+             + "Jump " + lSkip + "\n"
+             + lCastU + ":\n"
+             + "Drop\n"
+             + "CsteBo False\n"
              + lSkip + ":\n";
     }
 
-    public static String castToNumIfBool() {
+    public static String castToNum() {
         int id = castCounter++;
-        String lCast = "L_cast_bool2num_" + id;
-        String lSkip = "L_skip_castn_" + id;
+        String lCastB = "L_cast_bool2num_" + id;
+        String lCastU = "L_cast_undef2num_" + id;
+        String lSkip  = "L_skip_castn_" + id;
         return "TypeOf\n"
              + "Case\n"
-             + "Jump " + lCast + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + "Jump " + lSkip + "\n"
-             + lCast + ":\n"
+             + "Jump " + lCastB + "\n"   // 0 bool
+             + "Jump " + lSkip  + "\n"   // 1 num
+             + "Jump " + lSkip  + "\n"   // 2 string
+             + "Jump " + lCastU + "\n"   // 3 undef
+             + "Jump " + lSkip  + "\n"   // 4 cloture
+             + "Jump " + lSkip  + "\n"   // 5 obj
+             + lCastB + ":\n"
              + "BoToNb\n"
+             + "Jump " + lSkip + "\n"
+             + lCastU + ":\n"
+             + "Drop\n"
+             + "CsteNb NaN\n"
              + lSkip + ":\n";
     }
 }
