@@ -10,4 +10,8 @@ public class LetDecl extends CommandA {
     public String toString() {
         return "let " + name + ";";
     }
+
+    public String toAssembly() {
+        return "DclVar " + name + "\n";
+    }
 }
