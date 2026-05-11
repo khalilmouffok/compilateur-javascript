@@ -15,8 +15,8 @@ public class FunCall extends ExpressionA {
         StringBuilder sb = new StringBuilder();
         sb.append("GetVar ").append(name).append("\n");
         sb.append("StCall\n");
-        for (ExpressionA arg : args) {
-            sb.append(arg.toAssembly());
+        for (int i = args.size() - 1; i >= 0; i--) {
+            sb.append(args.get(i).toAssembly());
             sb.append("SetArg\n");
         }
         sb.append("Call\n");

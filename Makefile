@@ -10,4 +10,4 @@ run: Compilateur.class
 	java Compilateur
 
 clean:
-	rm -f *.class AST/*.class Compilateur.java CompilateurConstants.java CompilateurTokenManager.java ParseException.java Token.java TokenMgrError.java SimpleCharStream.java JavaCharStream.java test.jsm
+	rm -f *.class AST/*.class Compilateur.java CompilateurConstants.java CompilateurTokenManager.java ParseException.java Token.java TokenMgrError.java SimpleCharStream.java JavaCharStream.java test*.jsm
