@@ -36,6 +36,7 @@ TOKEN :
   | < FUNCTION: "function" >
   | < RETURN: "return" >
   | < UNDEFINED: "undefined" >
+  | < LET: "let" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -56,6 +57,7 @@ void command() :
   | <WHILE> "(" conjunction() ")" command()
   | LOOKAHEAD(2) <FUNCTION> <IDENT> "(" decl_args() ")" "{" programme() "}"
   | <RETURN> conjunction() ";"
+  | <LET> <IDENT> ";"
   | "{" programme() "}"
   | ";"
   | conjunction() ";"
