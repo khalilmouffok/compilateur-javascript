@@ -16,6 +16,7 @@ public class While extends CommandA {
         String lEnd   = "L_endwhile_" + id;
         return lWhile + ":\n"
              + condition.toAssembly()
+             + ExpressionA.castToBoolIfNumber()
              + "ConJmp " + lEnd + "\n"
              + body.toAssembly()
              + "Jump " + lWhile + "\n"
