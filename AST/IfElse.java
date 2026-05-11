@@ -24,6 +24,7 @@ public class IfElse extends CommandA {
         String lElse = "L_else_"  + id;
         String lEnd  = "L_endif_" + id;
         return condition.toAssembly()
+             + ExpressionA.castToBoolIfNumber()
              + "ConJmp " + lElse + "\n"
              + thenBranch.toAssembly()
              + "Jump " + lEnd + "\n"

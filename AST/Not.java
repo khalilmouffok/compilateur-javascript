@@ -13,9 +13,9 @@ public class Not extends ExpressionA {
 
     public String toAssembly() {
         if (isConstant()) return "CsteBo " + (evalBool() ? "True" : "False") + "\n";
-        return arg.toAssembly() + "Not\n";
+        return arg.toAssembly() + castToBoolIfNumber() + "Not\n";
     }
 
     public boolean isConstant() { return arg.isConstant(); }
-    public boolean evalBool() { return !arg.evalBool(); }
+    public boolean evalBool() { return !arg.evalAsBool(); }
 }
