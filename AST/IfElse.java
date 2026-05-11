@@ -1,5 +1,8 @@
 package AST;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class IfElse extends CommandA {
     public ExpressionA condition;
     public CommandA thenBranch;
@@ -31,5 +34,12 @@ public class IfElse extends CommandA {
              + lElse + ":\n"
              + elseBranch.toAssembly()
              + lEnd + ":\n";
+    }
+
+    public List<String> collectLetsForScope() {
+        List<String> all = new ArrayList<>();
+        all.addAll(thenBranch.collectLetsForScope());
+        all.addAll(elseBranch.collectLetsForScope());
+        return all;
     }
 }

@@ -1,5 +1,7 @@
 package AST;
 
+import java.util.List;
+
 public class While extends CommandA {
     public ExpressionA condition;
     public CommandA body;
@@ -25,5 +27,9 @@ public class While extends CommandA {
 
     public String toString() {
         return "while (" + condition + ") " + body;
+    }
+
+    public List<String> collectLetsForScope() {
+        return body.collectLetsForScope();
     }
 }
