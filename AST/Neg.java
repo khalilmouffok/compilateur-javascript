@@ -14,7 +14,7 @@ public class Neg extends ExpressionA {
 
   public String toAssembly() {
     if (isConstant()) return "CsteNb " + evalNum() + "\n";
-    return arg.toAssembly() + castToNumIfBool() + "NegaNb\n";
+    return arg.toAssembly() + castToNum() + "NegaNb\n";
   }
 
   public boolean isConstant() { return arg.isConstant(); }

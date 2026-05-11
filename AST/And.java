@@ -24,7 +24,7 @@ public class And extends ExpressionA {
         String lFalse = "L_and_false_" + id;
         String lEnd   = "L_and_end_"   + id;
         return gauche.toAssembly()
-             + castToBoolIfNumber()
+             + castToBool()
              + "ConJmp " + lFalse + "\n"
              + droite.toAssembly()
              + "Jump " + lEnd + "\n"
