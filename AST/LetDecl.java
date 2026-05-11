@@ -1,5 +1,8 @@
 package AST;
 
+import java.util.Collections;
+import java.util.List;
+
 public class LetDecl extends CommandA {
     public String name;
 
@@ -12,6 +15,10 @@ public class LetDecl extends CommandA {
     }
 
     public String toAssembly() {
-        return "DclVar " + name + "\n";
+        return "";
+    }
+
+    public List<String> collectLetsForScope() {
+        return Collections.singletonList(name);
     }
 }
