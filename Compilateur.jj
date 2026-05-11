@@ -60,14 +60,14 @@ CommandA command() :
   Token t;
 }
 {   LOOKAHEAD(<IDENT> "=")
-    t=<IDENT> "=" (e=conjunction()) ";"                                                { return new SetVar(t.image, e); }
-  | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command()                   { return new IfElse(e, c1, c2); }
-  | <WHILE> "(" (e=conjunction()) ")" c1=command()                                    { return new While(e, c1); }
-  | <FUNCTION> t=<IDENT> "(" (params=decl_args()) ")" "{" (c1=programme()) "}"        { return new FunDecl(t.image, params, c1); }
-  | <RETURN> (e=conjunction()) ";"                                                    { return new ReturnA(e); }
-  | "{" (c1=programme()) "}"                                                          { return c1; }
-  | ";"                                                                               { return new Empty(); }
-  | (e=conjunction()) ";"                                                             { return new Expr_Semi_Col(e); }
+    t=<IDENT> "=" (e=conjunction()) ";"                                                            { return new SetVar(t.image, e); }
+  | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command()                               { return new IfElse(e, c1, c2); }
+  | <WHILE> "(" (e=conjunction()) ")" c1=command()                                                { return new While(e, c1); }
+  | LOOKAHEAD(2) <FUNCTION> t=<IDENT> "(" (params=decl_args()) ")" "{" (c1=programme()) "}"       { return new FunDecl(t.image, params, c1); }
+  | <RETURN> (e=conjunction()) ";"                                                                { return new ReturnA(e); }
+  | "{" (c1=programme()) "}"                                                                      { return c1; }
+  | ";"                                                                                           { return new Empty(); }
+  | (e=conjunction()) ";"                                                                         { return new Expr_Semi_Col(e); }
 }
 
 List<String> decl_args() :
@@ -132,6 +132,8 @@ ExpressionA term() :
 ExpressionA factor() :
 { ExpressionA e;
   List<ExpressionA> args;
+  List<String> params;
+  CommandA body;
   Token t;
 }
 {   "(" (e=conjunction()) ")"  { return e; }
@@ -141,8 +143,9 @@ ExpressionA factor() :
   | t=<FLOAT_SCI>              { return new Num(Double.parseDouble(t.image)); }
   | <NAN>                      { return new Num(Double.NaN); }
   | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
-  | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"   { return new FunCall(t.image, args); }
-  | t=<IDENT>                  { return new GetVar(t.image); }
+  | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                  { return new FunCall(t.image, args); }
+  | t=<IDENT>                                                                    { return new GetVar(t.image); }
+  | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"           { return new FunExpr(params, body); }
 }
 
 List<ExpressionA> arguments() :
