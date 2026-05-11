@@ -6,5 +6,5 @@ public Moins(ExpressionA gauche,ExpressionA droite) {super(gauche, droite);}
 
 public String symbole() { return "moins"; }
 public String instruction() { return "SubiNb"; }
-public double evalNum() { return gauche.evalNum() - droite.evalNum(); }
+public double evalNum() { return gauche.evalAsNum() - droite.evalAsNum(); }
 }
