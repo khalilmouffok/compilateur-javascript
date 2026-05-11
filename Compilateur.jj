@@ -38,6 +38,7 @@ TOKEN :
   | < WHILE: "while" >
   | < FUNCTION: "function" >
   | < RETURN: "return" >
+  | < UNDEFINED: "undefined" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -143,6 +144,7 @@ ExpressionA factor() :
   | t=<FLOAT_SCI>              { return new Num(Double.parseDouble(t.image)); }
   | <NAN>                      { return new Num(Double.NaN); }
   | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
+  | <UNDEFINED>                                                                  { return new Undef(); }
   | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                  { return new FunCall(t.image, args); }
   | t=<IDENT>                                                                    { return new GetVar(t.image); }
   | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"           { return new FunExpr(params, body); }
