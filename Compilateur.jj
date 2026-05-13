@@ -37,6 +37,7 @@ TOKEN :
   | < RETURN: "return" >
   | < UNDEFINED: "undefined" >
   | < LET: "let" >
+  | < NULL: "Null" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -113,6 +114,7 @@ void factor() :
   | <NAN>
   | <NUMBER>
   | <UNDEFINED>
+  | <NULL>
   | LOOKAHEAD(<IDENT> "(") <IDENT> "(" arguments() ")"
   | <IDENT>
   | <FUNCTION> "(" decl_args() ")" "{" programme() "}"
