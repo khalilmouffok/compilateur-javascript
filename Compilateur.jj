@@ -68,7 +68,7 @@ CommandA command() :
   | LOOKAHEAD(2) <FUNCTION> t=<IDENT> "(" (params=decl_args()) ")" "{" (c1=programme()) "}"       { return new FunDecl(t.image, params, c1); }
   | <RETURN> (e=conjunction()) ";"                                                                { return new ReturnA(e); }
   | <LET> t=<IDENT> ";"                                                                           { return new LetDecl(t.image); }
-  | "{" (c1=programme()) "}"                                                                      { return c1; }
+  | "{" (c1=programme()) "}"                                                                      { return new Block((Programme) c1); }
   | ";"                                                                                           { return new Empty(); }
   | (e=conjunction()) ";"                                                                         { return new Expr_Semi_Col(e); }
 }
