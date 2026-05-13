@@ -57,12 +57,19 @@ CommandA programme() :
 
 CommandA command() :
 { ExpressionA e;
+  ExpressionA rhs;
   CommandA c1;
   CommandA c2;
   List<String> params;
+  String lastMember;
   Token t;
 }
-{   LOOKAHEAD(<IDENT> "=")
+{   LOOKAHEAD(<IDENT> ("." <IDENT>)+ "=")
+    t=<IDENT>                                                                                       { e = new GetVar(t.image); }
+    "." t=<IDENT>                                                                                   { lastMember = t.image; }
+    ( "." t=<IDENT>                                                                                 { e = new MemberAccess(e, lastMember); lastMember = t.image; } )*
+    "=" (rhs=conjunction()) ";"                                                                     { return new MemberSet(e, lastMember, rhs); }
+  | LOOKAHEAD(<IDENT> "=")
     t=<IDENT> "=" (e=conjunction()) ";"                                                            { return new SetVar(t.image, e); }
   | <IF> "(" (e=conjunction()) ")" c1=command() <ELSE> c2=command()                               { return new IfElse(e, c1, c2); }
   | <WHILE> "(" (e=conjunction()) ")" c1=command()                                                { return new While(e, c1); }
@@ -137,21 +144,28 @@ ExpressionA factor() :
 { ExpressionA e;
   List<ExpressionA> args;
   List<String> params;
+  List<String> objKeys;
+  List<ExpressionA> objVals;
   CommandA body;
   Token t;
 }
-{   "(" (e=conjunction()) ")"  { return e; }
-  | "!" (e=factor())           { return new Not(e); }
-  | "-" (e=factor())           { return new Neg(e); }
-  | t=<BOOLEAN>                { return new Bool(t.image.equals("True")); }
-  | t=<FLOAT_SCI>              { return new Num(Double.parseDouble(t.image)); }
-  | <NAN>                      { return new Num(Double.NaN); }
-  | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
-  | <UNDEFINED>                                                                  { return new Undef(); }
-  | <NULL>                                                                       { return new NullObj(); }
-  | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                  { return new FunCall(t.image, args); }
-  | t=<IDENT>                                                                    { return new GetVar(t.image); }
-  | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"           { return new FunExpr(params, body); }
+{ ( "(" (e=conjunction()) ")"
+  | "!" (e=factor())                                                              { e = new Not(e); }
+  | "-" (e=factor())                                                              { e = new Neg(e); }
+  | t=<BOOLEAN>                                                                   { e = new Bool(t.image.equals("True")); }
+  | t=<FLOAT_SCI>                                                                 { e = new Num(Double.parseDouble(t.image)); }
+  | <NAN>                                                                         { e = new Num(Double.NaN); }
+  | t=<NUMBER>                                                                    { e = new Num(Double.parseDouble(t.image)); }
+  | <UNDEFINED>                                                                   { e = new Undef(); }
+  | <NULL>                                                                        { e = new NullObj(); }
+  | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                   { e = new FunCall(t.image, args); }
+  | t=<IDENT>                                                                     { e = new GetVar(t.image); }
+  | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"            { e = new FunExpr(params, body); }
+  | "{"                                                                           { objKeys = new ArrayList<String>(); objVals = new ArrayList<ExpressionA>(); }
+    object_content(objKeys, objVals) "}"                                          { e = new ObjLit(objKeys, objVals); }
+  )
+  ( LOOKAHEAD(2) "." t=<IDENT>                                                    { e = new MemberAccess(e, t.image); } )*
+  { return e; }
 }
 
 List<ExpressionA> arguments() :
@@ -162,4 +176,13 @@ List<ExpressionA> arguments() :
     ( "," (e=conjunction())             { args.add(e); } )*
   ]
   { return args; }
+}
+
+void object_content(List<String> keys, List<ExpressionA> values) :
+{ Token t;
+  ExpressionA e;
+}
+{ [ t=<IDENT> ":" e=conjunction()                       { keys.add(t.image); values.add(e); }
+    ( "," t=<IDENT> ":" e=conjunction()                 { keys.add(t.image); values.add(e); } )*
+  ]
 }
