@@ -59,6 +59,7 @@ TOKEN :
   | < RETURN: "return" >
   | < UNDEFINED: "undefined" >
   | < LET: "let" >
+  | < NULL: "Null" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -166,6 +167,7 @@ ExpressionA factor() :
   | <NAN>                      { return new Num(Double.NaN); }
   | t=<NUMBER>                 { return new Num(Double.parseDouble(t.image)); }
   | <UNDEFINED>                                                                  { return new Undef(); }
+  | <NULL>                                                                       { return new NullObj(); }
   | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                  { return new FunCall(t.image, args); }
   | t=<IDENT>                                                                    { return new GetVar(t.image); }
   | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"           { return new FunExpr(params, body); }

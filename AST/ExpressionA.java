@@ -29,6 +29,7 @@ public abstract class ExpressionA extends AST {
         int id = castCounter++;
         String lCastN = "L_cast_num2bool_" + id;
         String lCastU = "L_cast_undef2bool_" + id;
+        String lCastO = "L_cast_obj2bool_" + id;
         String lSkip  = "L_skip_castb_" + id;
         return "TypeOf\n"
              + "Case\n"
@@ -37,11 +38,15 @@ public abstract class ExpressionA extends AST {
              + "Jump " + lSkip  + "\n"   // 2 string
              + "Jump " + lCastU + "\n"   // 3 undef
              + "Jump " + lSkip  + "\n"   // 4 cloture
-             + "Jump " + lSkip  + "\n"   // 5 obj
+             + "Jump " + lCastO + "\n"   // 5 obj
              + lCastN + ":\n"
              + "NbToBe\n"
              + "Jump " + lSkip + "\n"
              + lCastU + ":\n"
+             + "Drop\n"
+             + "CsteBo False\n"
+             + "Jump " + lSkip + "\n"
+             + lCastO + ":\n"
              + "Drop\n"
              + "CsteBo False\n"
              + lSkip + ":\n";
@@ -51,6 +56,7 @@ public abstract class ExpressionA extends AST {
         int id = castCounter++;
         String lCastB = "L_cast_bool2num_" + id;
         String lCastU = "L_cast_undef2num_" + id;
+        String lCastO = "L_cast_obj2num_" + id;
         String lSkip  = "L_skip_castn_" + id;
         return "TypeOf\n"
              + "Case\n"
@@ -59,13 +65,17 @@ public abstract class ExpressionA extends AST {
              + "Jump " + lSkip  + "\n"   // 2 string
              + "Jump " + lCastU + "\n"   // 3 undef
              + "Jump " + lSkip  + "\n"   // 4 cloture
-             + "Jump " + lSkip  + "\n"   // 5 obj
+             + "Jump " + lCastO + "\n"   // 5 obj
              + lCastB + ":\n"
              + "BoToNb\n"
              + "Jump " + lSkip + "\n"
              + lCastU + ":\n"
              + "Drop\n"
              + "CsteNb NaN\n"
+             + "Jump " + lSkip + "\n"
+             + lCastO + ":\n"
+             + "Drop\n"
+             + "CsteNb 0.0\n"
              + lSkip + ":\n";
     }
 }
