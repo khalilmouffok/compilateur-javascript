@@ -63,7 +63,11 @@ TOKEN :
   | < TRY: "try" >
   | < CATCH: "catch" >
   | < THROW: "throw" >
+  | < CLASS: "class" >
+  | < EXTENDS: "extends" >
+  | < NEW: "new" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
+  | < MIDENT: ["A"-"Z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
 
@@ -84,6 +88,10 @@ CommandA command() :
   CommandA c2;
   List<String> params;
   String lastMember;
+  String className;
+  List<String> classFields;
+  List<String> classMethodNames;
+  List<FunExpr> classMethods;
   Token t;
 }
 {   LOOKAHEAD(<IDENT> ("." <IDENT>)+ "=")
@@ -100,6 +108,13 @@ CommandA command() :
   | <LET> t=<IDENT> ";"                                                                           { return new LetDecl(t.image); }
   | <TRY> "{" (c1=programme()) "}" <CATCH> "(" t=<IDENT> ")" "{" (c2=programme()) "}"             { return new TryCatch((Programme) c1, t.image, (Programme) c2); }
   | <THROW> (e=conjunction()) ";"                                                                 { return new ThrowA(e); }
+  | <CLASS> t=<MIDENT>                                                                            { className = t.image;
+                                                                                                    classFields = new ArrayList<String>();
+                                                                                                    classMethodNames = new ArrayList<String>();
+                                                                                                    classMethods = new ArrayList<FunExpr>();
+                                                                                                    e = null; }
+    ( <EXTENDS> t=<MIDENT>                                                                        { e = new GetVar(t.image); } )?
+    "{" class_content(classFields, classMethodNames, classMethods) "}"                            { return new ClassDecl(className, e, classFields, classMethodNames, classMethods); }
   | "{" (c1=programme()) "}"                                                                      { return new Block((Programme) c1); }
   | ";"                                                                                           { return new Empty(); }
   | (e=conjunction()) ";"                                                                         { return new Expr_Semi_Col(e); }
@@ -182,13 +197,18 @@ ExpressionA factor() :
   | t=<NUMBER>                                                                    { e = new Num(Double.parseDouble(t.image)); }
   | <UNDEFINED>                                                                   { e = new Undef(); }
   | <NULL>                                                                        { e = new NullObj(); }
+  | <NEW> t=<MIDENT> "(" (args=arguments()) ")"                                   { e = new NewObj(t.image, args); }
   | LOOKAHEAD(<IDENT> "(") t=<IDENT> "(" (args=arguments()) ")"                   { e = new FunCall(t.image, args); }
   | t=<IDENT>                                                                     { e = new GetVar(t.image); }
   | <FUNCTION> "(" (params=decl_args()) ")" "{" (body=programme()) "}"            { e = new FunExpr(params, body); }
   | "{"                                                                           { objKeys = new ArrayList<String>(); objVals = new ArrayList<ExpressionA>(); }
     object_content(objKeys, objVals) "}"                                          { e = new ObjLit(objKeys, objVals); }
   )
-  ( LOOKAHEAD(2) "." t=<IDENT>                                                    { e = new MemberAccess(e, t.image); } )*
+  ( LOOKAHEAD(2) "." t=<IDENT>
+      ( "(" (args=arguments()) ")"                                                { e = new MethodCall(e, t.image, args); }
+      |                                                                           { e = new MemberAccess(e, t.image); }
+      )
+  )*
   { return e; }
 }
 
@@ -209,4 +229,16 @@ void object_content(List<String> keys, List<ExpressionA> values) :
 { [ t=<IDENT> ":" e=conjunction()                       { keys.add(t.image); values.add(e); }
     ( "," t=<IDENT> ":" e=conjunction()                 { keys.add(t.image); values.add(e); } )*
   ]
+}
+
+void class_content(List<String> fields, List<String> methodNames, List<FunExpr> methods) :
+{ Token t;
+  List<String> params;
+  CommandA body;
+}
+{ ( LOOKAHEAD(2) t=<IDENT> "(" (params=decl_args()) ")" "{" (body=programme()) "}"
+        { methodNames.add(t.image); methods.add(new FunExpr(params, body)); }
+  | t=<IDENT> ";"
+        { fields.add(t.image); }
+  )*
 }
