@@ -23,4 +23,20 @@ public class MethodCall extends ExpressionA {
         sb.append(")");
         return sb.toString();
     }
+
+    public String toAssembly() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(target.toAssembly());
+        sb.append("Copy\n");
+        sb.append("GetObj ").append(method).append("\n");
+        sb.append("StCall\n");
+        sb.append("Swap\n");
+        sb.append("SetIn this\n");
+        for (int i = args.size() - 1; i >= 0; i--) {
+            sb.append(args.get(i).toAssembly());
+            sb.append("SetArg\n");
+        }
+        sb.append("Call\n");
+        return sb.toString();
+    }
 }

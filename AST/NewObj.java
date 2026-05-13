@@ -21,4 +21,16 @@ public class NewObj extends ExpressionA {
         sb.append(")");
         return sb.toString();
     }
+
+    public String toAssembly() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("GetVar ").append(className).append("\n");
+        sb.append("GetObj prototype\n");
+        sb.append("FrmPrt\n");
+        for (ExpressionA arg : args) {
+            sb.append(arg.toAssembly());
+            sb.append("Drop\n");
+        }
+        return sb.toString();
+    }
 }

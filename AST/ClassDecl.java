@@ -30,4 +30,23 @@ public class ClassDecl extends CommandA {
         sb.append("}");
         return sb.toString();
     }
+
+    public String toAssembly() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("NewObj\n");
+        if (parent != null) {
+            sb.append(parent.toAssembly());
+            sb.append("GetObj prototype\n");
+        } else {
+            sb.append("Null\n");
+        }
+        sb.append("FrmPrt\n");
+        for (int i = 0; i < methodNames.size(); i++) {
+            sb.append(methods.get(i).toAssembly());
+            sb.append("SetObj ").append(methodNames.get(i)).append("\n");
+        }
+        sb.append("SetObj prototype\n");
+        sb.append("SetVar ").append(name).append("\n");
+        return sb.toString();
+    }
 }
