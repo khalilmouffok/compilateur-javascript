@@ -20,4 +20,14 @@ public class ObjLit extends ExpressionA {
         sb.append("}");
         return sb.toString();
     }
+
+    public String toAssembly() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("NewObj\n");
+        for (int i = 0; i < keys.size(); i++) {
+            sb.append(values.get(i).toAssembly());
+            sb.append("SetObj ").append(keys.get(i)).append("\n");
+        }
+        return sb.toString();
+    }
 }

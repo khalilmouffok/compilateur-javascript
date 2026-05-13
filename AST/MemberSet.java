@@ -14,4 +14,11 @@ public class MemberSet extends CommandA {
     public String toString() {
         return target.toString() + "." + member + " = " + value.toString();
     }
+
+    public String toAssembly() {
+        return target.toAssembly()
+             + value.toAssembly()
+             + "SetObj " + member + "\n"
+             + "Drop\n";
+    }
 }

@@ -12,4 +12,8 @@ public class MemberAccess extends ExpressionA {
     public String toString() {
         return target.toString() + "." + member;
     }
+
+    public String toAssembly() {
+        return target.toAssembly() + "GetObj " + member + "\n";
+    }
 }
