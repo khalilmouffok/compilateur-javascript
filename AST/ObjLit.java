@@ -24,10 +24,15 @@ public class ObjLit extends ExpressionA {
     public String toAssembly() {
         StringBuilder sb = new StringBuilder();
         sb.append("NewObj\n");
+        sb.append("Local 0\n");
+        sb.append("DclVar this\n");
+        sb.append("Copy\n");
+        sb.append("SetVar this\n");
         for (int i = 0; i < keys.size(); i++) {
             sb.append(values.get(i).toAssembly());
             sb.append("SetObj ").append(keys.get(i)).append("\n");
         }
+        sb.append("Global 0\n");
         return sb.toString();
     }
 }
