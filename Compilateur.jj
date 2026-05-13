@@ -38,6 +38,9 @@ TOKEN :
   | < UNDEFINED: "undefined" >
   | < LET: "let" >
   | < NULL: "Null" >
+  | < TRY: "try" >
+  | < CATCH: "catch" >
+  | < THROW: "throw" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -61,6 +64,8 @@ void command() :
   | LOOKAHEAD(2) <FUNCTION> <IDENT> "(" decl_args() ")" "{" programme() "}"
   | <RETURN> conjunction() ";"
   | <LET> <IDENT> ";"
+  | <TRY> "{" programme() "}" <CATCH> "(" <IDENT> ")" "{" programme() "}"
+  | <THROW> conjunction() ";"
   | "{" programme() "}"
   | ";"
   | conjunction() ";"
