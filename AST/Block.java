@@ -10,4 +10,8 @@ public class Block extends CommandA {
     public String toString() {
         return "{ " + inner.toString() + "}";
     }
+
+    public String toAssembly() {
+        return "Local 0\n" + inner.toAssembly() + "Global 0\n";
+    }
 }
