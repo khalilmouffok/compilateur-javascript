@@ -60,6 +60,9 @@ TOKEN :
   | < UNDEFINED: "undefined" >
   | < LET: "let" >
   | < NULL: "Null" >
+  | < TRY: "try" >
+  | < CATCH: "catch" >
+  | < THROW: "throw" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
@@ -95,6 +98,8 @@ CommandA command() :
   | LOOKAHEAD(2) <FUNCTION> t=<IDENT> "(" (params=decl_args()) ")" "{" (c1=programme()) "}"       { return new FunDecl(t.image, params, c1); }
   | <RETURN> (e=conjunction()) ";"                                                                { return new ReturnA(e); }
   | <LET> t=<IDENT> ";"                                                                           { return new LetDecl(t.image); }
+  | <TRY> "{" (c1=programme()) "}" <CATCH> "(" t=<IDENT> ")" "{" (c2=programme()) "}"             { return new TryCatch((Programme) c1, t.image, (Programme) c2); }
+  | <THROW> (e=conjunction()) ";"                                                                 { return new ThrowA(e); }
   | "{" (c1=programme()) "}"                                                                      { return new Block((Programme) c1); }
   | ";"                                                                                           { return new Empty(); }
   | (e=conjunction()) ";"                                                                         { return new Expr_Semi_Col(e); }
