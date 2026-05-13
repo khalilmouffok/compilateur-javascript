@@ -41,7 +41,11 @@ TOKEN :
   | < TRY: "try" >
   | < CATCH: "catch" >
   | < THROW: "throw" >
+  | < CLASS: "class" >
+  | < EXTENDS: "extends" >
+  | < NEW: "new" >
   | < IDENT: ["a"-"z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
+  | < MIDENT: ["A"-"Z"] (["a"-"z","A"-"Z","0"-"9","_"])* >
   | < AND: "&&" >
 }
 
@@ -66,6 +70,7 @@ void command() :
   | <LET> <IDENT> ";"
   | <TRY> "{" programme() "}" <CATCH> "(" <IDENT> ")" "{" programme() "}"
   | <THROW> conjunction() ";"
+  | <CLASS> <MIDENT> ( <EXTENDS> <MIDENT> )? "{" class_content() "}"
   | "{" programme() "}"
   | ";"
   | conjunction() ";"
@@ -122,12 +127,13 @@ void factor() :
   | <NUMBER>
   | <UNDEFINED>
   | <NULL>
+  | <NEW> <MIDENT> "(" arguments() ")"
   | LOOKAHEAD(<IDENT> "(") <IDENT> "(" arguments() ")"
   | <IDENT>
   | <FUNCTION> "(" decl_args() ")" "{" programme() "}"
   | "{" object_content() "}"
   )
-  ( LOOKAHEAD(2) "." <IDENT> )*
+  ( LOOKAHEAD(2) "." <IDENT> [ "(" arguments() ")" ] )*
 }
 
 void arguments() :
@@ -137,3 +143,10 @@ void arguments() :
 void object_content() :
 {}
 { [ <IDENT> ":" conjunction() ( "," <IDENT> ":" conjunction() )* ] }
+
+void class_content() :
+{}
+{ ( LOOKAHEAD(2) <IDENT> "(" decl_args() ")" "{" programme() "}"
+  | <IDENT> ";"
+  )*
+}
