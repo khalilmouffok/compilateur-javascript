@@ -52,7 +52,9 @@ void programme() :
 
 void command() :
 {}
-{   LOOKAHEAD(<IDENT> "=")
+{   LOOKAHEAD(<IDENT> ("." <IDENT>)+ "=")
+    <IDENT> ("." <IDENT>)+ "=" conjunction() ";"
+  | LOOKAHEAD(<IDENT> "=")
     <IDENT> "=" conjunction() ";"
   | <IF> "(" conjunction() ")" command() <ELSE> command()
   | <WHILE> "(" conjunction() ")" command()
@@ -106,7 +108,7 @@ void term() :
 
 void factor() :
 {}
-{   "(" conjunction() ")"
+{ ( "(" conjunction() ")"
   | "!" factor()
   | "-" factor()
   | <BOOLEAN>
@@ -118,8 +120,15 @@ void factor() :
   | LOOKAHEAD(<IDENT> "(") <IDENT> "(" arguments() ")"
   | <IDENT>
   | <FUNCTION> "(" decl_args() ")" "{" programme() "}"
+  | "{" object_content() "}"
+  )
+  ( LOOKAHEAD(2) "." <IDENT> )*
 }
 
 void arguments() :
 {}
 { [ conjunction() ( "," conjunction() )* ] }
+
+void object_content() :
+{}
+{ [ <IDENT> ":" conjunction() ( "," <IDENT> ":" conjunction() )* ] }
